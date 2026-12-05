@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="Logo.svg">
+    <title>My calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="main">
+        <p class="screen">
+            Press any button to calculate
+        </p>
+        <div class="row1">
+            <button class="calc" id="AC">
+                AC
+            </button>
+            <button class="calc" id="double">
+                x&sup2;
+            </button>
+            <button class="calc" id="sqrt">
+                sqrt
+            </button>
+            <button class="operator-calc" id="times" value="*">
+                &times;
+            </button>
+        </div>
+
+        <div class="row2">
+            <button class="num">
+                7
+            </button>
+            <button class="num">
+                8
+            </button>
+            <button class="num">
+                9
+            </button>
+            <button class="operator-calc" id="divide" value="/">
+                &divide;
+            </button>
+        </div>
+
+        <div class="row3">
+            <button class="num">
+                4
+            </button>
+            <button class="num">
+                5
+            </button>
+            <button class="num">
+                6
+            </button>
+            <button class="operator-calc" id="minus" value="-">
+                &minus;
+            </button>
+        </div>
+
+        <div class="row4">
+            <button class="num">
+                1
+            </button>
+            <button class="num">
+                2
+            </button>
+            <button class="num">
+                3
+            </button>
+            <button class="operator-calc" id="plus" value="+">
+                &plus;
+            </button>
+        </div>
+
+        <div class="row5">
+            <button class="num">
+                .
+            </button>
+            <button class="num">
+                0
+            </button>
+            <button class="info" id="info">
+                ！info
+            </button>
+            <button class="calc" id="equals">
+                &equals;
+            </button>
+        </div>
+
+        <dialog class="info-dialog" id="info-dialog">
+            <h2>Calculator Info</h2>
+            <p>This is a simple calculator that can perform basic arithmetic operations.</p>
+            <ul>
+                <li>AC: Clear the screen</li>
+                <li>x²: Square the current number</li>
+                <li>sqrt: Calculate the square root of the current number</li>
+                <li>+ : Addition</li>
+                <li>- : Subtraction</li>
+                <li>× : Multiplication</li>
+                <li>÷ : Division</li>
+                <li>= : Calculate the result</li>
+            </ul>
+            <button class="close-info" id="close-info">Close</button>
+        </dialog>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
