@@ -22,7 +22,7 @@ num.forEach((n) =>{
             nowInput = ""
             Status = false
         }
-        const val = n.textContent.trim()
+        const val = n.value 
         if (val === "." && nowInput.includes(".")) {
             return
         };
