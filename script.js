@@ -5,9 +5,10 @@ const sqrt = document.getElementById("sqrt")
 const double = document.getElementById("double")
 const ac = document.getElementById("AC")
 const equals = document.getElementById("equals")
-const info = document.getElementById("info")
-const infoDialog = document.getElementById("info-dialog")
-const closeBtn = document.getElementById("close-info")
+const theme = document.getElementById("theme-chooser")
+const themeDialog = document.getElementById("theme-dialog")
+const closeBtn = document.getElementById("close-chooser")
+const themeBtn = document.querySelectorAll(".theme-btn")
 
 let nowInput = ""
 let previousInput = ""
@@ -15,6 +16,13 @@ let operator = null
 
 let result = 0
 let Status = false
+
+themeBtn.forEach((n) => {
+    n.addEventListener("click",() => {
+        const themeValue = n.value
+        document.documentElement.setAttribute("data-theme", themeValue)
+    })
+})
 
 num.forEach((n) =>{
     n.addEventListener('click',() => {
@@ -140,7 +148,7 @@ equals.addEventListener("click",() => {
 
 //dialog Area
 
-info.addEventListener("click",() => {
+theme.addEventListener("click",() => {
     openDialog()
 })
 
@@ -149,11 +157,11 @@ closeBtn.addEventListener("click",() => {
 })
 
 const openDialog = () => {
-    infoDialog.showModal()
+    themeDialog.showModal()
 }
 
 const closeDialog = () => {
-    infoDialog.close()
+    themeDialog.close()
 }
 
 console.log(operatorBtn)

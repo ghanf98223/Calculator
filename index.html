@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="default">
 
 <head>
     <meta charset="UTF-8">
@@ -81,28 +81,25 @@
             <button class="num" value="0">
                 0
             </button>
-            <button class="info" id="info">
-                ！info
+            <button class="theme" id="theme-chooser">
+                Theme Chooser
             </button>
             <button class="calc" id="equals">
                 &equals;
             </button>
         </div>
 
-        <dialog class="info-dialog" id="info-dialog">
-            <h2>Calculator Info</h2>
-            <p>This is a simple calculator that can perform basic arithmetic operations.</p>
-            <ul>
-                <li>AC: Clear the screen</li>
-                <li>x²: Square the current number</li>
-                <li>sqrt: Calculate the square root of the current number</li>
-                <li>+ : Addition</li>
-                <li>- : Subtraction</li>
-                <li>× : Multiplication</li>
-                <li>÷ : Division</li>
-                <li>= : Calculate the result</li>
-            </ul>
-            <button class="close-info" id="close-info">Close</button>
+        <dialog class="theme-dialog" id="theme-dialog">
+            <div class="theme-dialog-content">    
+                <h2>Calculator Theme</h2>
+                <p>Choose a theme for the calculator:</p>
+                <ul>
+                    <li><button class="theme-btn theme-btn-green" value="default">Default</button></li>
+                    <li><button class="theme-btn theme-btn-blue" value="blue">Blue</button></li>
+                    <li><button class="theme-btn theme-btn-purple" value="purple">Purple</button></li>
+                </ul>
+                <button class="close-chooser" id="close-chooser">Close</button>
+            </div>
         </dialog>
     </div>
     <script src="script.js"></script>

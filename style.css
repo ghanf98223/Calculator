@@ -2,15 +2,13 @@
     /*全域色彩變數*/
     --main-color: rgb(137, 189, 41);
     --row-single-color: rgba(153, 192, 80, 0.863);
-    --main-before-color: conic-gradient(
-        transparent, 
-        transparent, 
-        transparent, 
-        #fff700, 
-        #00ffcc
-    );
+    --main-before-color: conic-gradient(transparent,
+            transparent,
+            transparent,
+            #fff700,
+            #00ffcc);
     --screen-border-color: #000000;
-    --num-button-hover-color: rgba(255,255,255,0.45);
+    --num-button-hover-color: rgba(255, 255, 255, 0.45);
 }
 
 [data-theme="blue"] {
@@ -21,14 +19,12 @@
     --row-single-color: rgba(114, 187, 238, 0.75);
 
     /* 3. 流光邊框：使用「冰晶白 -> 螢光青 -> 電光紫」在藍底上對比度最高 */
-    --main-before-color: conic-gradient(
-        transparent, 
-        transparent, 
-        transparent, 
-        #ffffff, 
-        #00f2fe, 
-        #a855f7
-    );
+    --main-before-color: conic-gradient(transparent,
+            transparent,
+            transparent,
+            #ffffff,
+            #00f2fe,
+            #a855f7);
 
     /* 4. 螢幕邊框：深午夜藍（比純黑更有質感，與藍色機身更融合） */
     --screen-border-color: #0b2545;
@@ -36,6 +32,26 @@
     /* 5. 按鈕懸停：保持半透明白光，在藍底上會有很好的「玻璃反光」效果 */
     --num-button-hover-color: rgba(255, 255, 255, 0.35);
 }
+
+[data-theme="purple"] {
+    /* 全域色彩變數 - 電競霓虹紫 */
+    --main-color: rgb(138, 43, 226);
+    /* 鮮明紫羅蘭色 (主色) */
+    --row-single-color: rgba(163, 92, 235, 0.863);
+    /* 亮薰衣草紫 (單行底色) */
+    --main-before-color: conic-gradient(transparent,
+            transparent,
+            transparent,
+            #ff007f,
+            /* 霓虹桃紅 */
+            #00e5ff
+            /* 電光水藍 */
+        );
+    --screen-border-color: #140824;
+    /* 極深暗紫黑 (比純黑更有質感) */
+    --num-button-hover-color: rgba(255, 255, 255, 0.45);
+}
+
 
 * {
     margin: 0;
@@ -56,35 +72,40 @@ body {
     width: 600px;
     height: 800px;
     /* 背景色改交給 ::after 負責，這裡留給底下的光線 */
-    
+
     display: grid;
-    grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr; 
-    border-radius: 50px; /* 改成固定圓角，內外框弧度會比較一致 */
+    grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr;
+    border-radius: 50px;
+    /* 改成固定圓角，內外框弧度會比較一致 */
     overflow: hidden;
     padding: 30px;
 
-    position: relative; /* 關鍵1：讓偽元素以計算機為基準定位 */
+    position: relative;
+    /* 關鍵1：讓偽元素以計算機為基準定位 */
 }
 
 /* 1. 底層：負責旋轉的漸層光線 */
 .main::before {
     content: "";
-    position: absolute; /* 關鍵2：脫離 Grid 排版 */
-    width: 1200px;      /* 必須大於計算機的對角線長度，旋轉時才不會露餡 */
+    position: absolute;
+    /* 關鍵2：脫離 Grid 排版 */
+    width: 1200px;
+    /* 必須大於計算機的對角線長度，旋轉時才不會露餡 */
     height: 1200px;
     top: 50%;
     left: 50%;
     opacity: 0;
-    
+
     /* 錐形漸層做出流光感（可自由換色） */
     background: var(--main-before-color);
     z-index: 0;
-    
+
 }
 
 .main:hover::before {
     opacity: 1;
-    animation: rotateBorder 3s linear infinite; /* 3秒轉一圈，無限循環 */
+    animation: rotateBorder 3s linear infinite;
+    /* 3秒轉一圈，無限循環 */
     transition: 2.5s;
 }
 
@@ -92,14 +113,17 @@ body {
 .main::after {
     content: "";
     position: absolute;
-    inset: 8px; /* 關鍵3：內縮 8px，這就是「邊框的粗細」 */
-    background-color: var(--main-color); /* 原本計算機的綠色 */
-    border-radius: 42px; /* 外框圓角(50px) 減去 邊框粗細(8px) */
+    inset: 8px;
+    /* 關鍵3：內縮 8px，這就是「邊框的粗細」 */
+    background-color: var(--main-color);
+    /* 原本計算機的綠色 */
+    border-radius: 42px;
+    /* 外框圓角(50px) 減去 邊框粗細(8px) */
     z-index: 0;
 }
 
 /* 3. 頂層：確保螢幕和所有按鈕都浮在最上面 */
-.main > * {
+.main>* {
     position: relative;
     z-index: 1;
 }
@@ -107,11 +131,11 @@ body {
 .screen {
     font-size: 50px;
     text-align: end;
-    
+
 
     border: solid 3px var(--screen-border-color);
     border-radius: 30px;
-    
+
     display: flex;
     justify-content: end;
     align-items: center;
@@ -121,14 +145,22 @@ button {
     cursor: pointer;
 }
 
-.row1, .row2, .row3, .row4, .row5 {
+.row1,
+.row2,
+.row3,
+.row4,
+.row5 {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 分成 4 欄，每欄寬度 1fr */
-    gap: 10px; /* 按鈕之間的左右間距 */
+    grid-template-columns: repeat(4, 1fr);
+    /* 分成 4 欄，每欄寬度 1fr */
+    gap: 10px;
+    /* 按鈕之間的左右間距 */
     place-items: center;
 }
 
-.row1 , .row3 , .row5 {
+.row1,
+.row3,
+.row5 {
     background-color: var(--row-single-color);
 }
 
@@ -137,21 +169,15 @@ button {
     height: 70px;
     font-size: 25px;
     border-radius: 50px;
-    transition:0.5s;
+    transition: 0.5s;
 }
 
-.operator-calc , .calc {
+.operator-calc,
+.calc {
     width: 140px;
     height: 60px;
     font-size: 25px;
-    transition:0.1s;
-}
-
-.info {
-    width: 130px;
-    height: 60px;
-    font-size: 25px;
-    transition:0.5s;
+    transition: 0.1s;
 }
 
 .num:hover {
@@ -159,22 +185,102 @@ button {
     background-color: var(--num-button-hover-color);
 }
 
-.calc:hover , .info:hover {
+.calc:hover,
+.theme:hover {
     transform: translateY(5px);
 }
 
-.info-dialog {
+.theme {
+    width: 130px;
+    height: 60px;
+    font-size: 25px;
+    transition: 0.5s;
+}
+
+.theme-dialog {
     position: fixed;
     inset: 0;
     margin: auto;
+    border: solid 3px var(--screen-border-color);
+    border-radius: 15px;
+}
+
+.theme-dialog-content {
+    background-color: var(--main-color);
+    width: 350px;
+    height: 300px;
+    text-align: center;
+
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.theme-dialog h2 {
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+.theme-dialog p {
+    font-size: 20px;
+}
+
+.theme-dialog ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    list-style: none;
+}
+
+.theme-btn-green,
+.theme-btn-blue,
+.theme-btn-purple {
+    width: 100px;
+    height: 40px;
+    font-size: 20px;
+    border-radius: 10px;
+    transition: 0.5s;
+}
+
+.theme-btn-green:hover,
+.theme-btn-blue:hover,
+.theme-btn-purple:hover {
+    transform: translateY(-5px);
+}
+
+.theme-btn-green {
+    background-color: rgb(137, 189, 41);
+}
+
+.theme-btn-blue {
+    background-color: rgb(41, 142, 214);
+}
+
+.theme-btn-purple {
+    background-color: rgb(138, 43, 226);
+}
+
+.close-chooser {
+    justify-self: center;
+    align-self: center;
+    width: 100px;
+    height: 40px;
+    font-size: 20px;
+    border-radius: 10px;
+    transition: 0.5s;
+    background-color:white;
+}
+
+.close-chooser:hover {
+    transform: translateY(5px);
 }
 
 @keyframes rotateBorder {
     0% {
         transform: translate(-50%, -50%) rotate(0deg);
     }
+
     100% {
         transform: translate(-50%, -50%) rotate(360deg);
     }
 }
-
