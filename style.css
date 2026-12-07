@@ -268,7 +268,7 @@ button {
     font-size: 20px;
     border-radius: 10px;
     transition: 0.5s;
-    background-color:white;
+    background-color: white;
 }
 
 .close-chooser:hover {

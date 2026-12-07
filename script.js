@@ -18,23 +18,23 @@ let result = 0
 let Status = false
 
 themeBtn.forEach((n) => {
-    n.addEventListener("click",() => {
+    n.addEventListener("click", () => {
         const themeValue = n.value
         document.documentElement.setAttribute("data-theme", themeValue)
     })
 })
 
-num.forEach((n) =>{
-    n.addEventListener('click',() => {
+num.forEach((n) => {
+    n.addEventListener('click', () => {
         if (Status === true) {
             nowInput = ""
             Status = false
         }
-        const val = n.value 
+        const val = n.value
         if (val === "." && nowInput.includes(".")) {
             return
         };
-        if (nowInput === "" && val === ".") { 
+        if (nowInput === "" && val === ".") {
             nowInput = "0."
             screen.innerText = nowInput
             return
@@ -44,16 +44,16 @@ num.forEach((n) =>{
     });
 });
 
-    
 
-ac.addEventListener('click',() => {
+
+ac.addEventListener('click', () => {
     nowInput = ""
     previousInput = ""
     operator = null
     screen.innerText = "result"
 });
 
-sqrt.addEventListener('click',()=> {
+sqrt.addEventListener('click', () => {
     if (nowInput === "") {
         nowInput = ""
         return
@@ -63,7 +63,7 @@ sqrt.addEventListener('click',()=> {
         result = "error"
         screen.innerText = result
         return
-    }else{
+    } else {
         result = Math.sqrt(val)
         nowInput = result.toString()
         if (Number.isInteger(result)) {//再判斷是否為整數
@@ -75,7 +75,7 @@ sqrt.addEventListener('click',()=> {
     }
 });
 
-double.addEventListener('click',()=> {
+double.addEventListener('click', () => {
     if (nowInput === "") {
         return
     }
@@ -93,7 +93,7 @@ double.addEventListener('click',()=> {
 //如果變數沒有加上const / let 會變成全域變數
 
 operatorBtn.forEach((n) => {
-    n.addEventListener('click',() => {
+    n.addEventListener('click', () => {
         chooseOperator(n.value)
     })
 });
@@ -101,7 +101,7 @@ operatorBtn.forEach((n) => {
 function chooseOperator(cop) {
     if (nowInput === "") {
         return
-    }else{
+    } else {
         Status = false
         previousInput = nowInput
         nowInput = ""
@@ -111,24 +111,24 @@ function chooseOperator(cop) {
 
 
 
-equals.addEventListener("click",() => {
+equals.addEventListener("click", () => {
     let prev = parseFloat(previousInput)
     let curr = parseFloat(nowInput)
     if (previousInput === "" || nowInput === "" || operator === null) {
         result = "error"
-    }else if(operator === "+"){
+    } else if (operator === "+") {
         result = prev + curr
-    }else if(operator === "/"){
+    } else if (operator === "/") {
         if (curr === 0) {
             result = "error"
-        }else{
+        } else {
             result = prev / curr
         }
-    }else if(operator === "-"){
+    } else if (operator === "-") {
         result = prev - curr
-    }else if(operator === "*"){
+    } else if (operator === "*") {
         result = prev * curr
-    }else{
+    } else {
         result = "error"
     };
     nowInput = result.toString()
@@ -148,11 +148,11 @@ equals.addEventListener("click",() => {
 
 //dialog Area
 
-theme.addEventListener("click",() => {
+theme.addEventListener("click", () => {
     openDialog()
 })
 
-closeBtn.addEventListener("click",() => {
+closeBtn.addEventListener("click", () => {
     closeDialog()
 })
 
